@@ -119,7 +119,7 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
   </table></div>
   <figure class="fig">
     <div id="ex-tiles"><img src="assets/fig/m10_heatmaps.png" alt="Grad-CAM and occlusion heatmaps of the confounded model on tumour images with the barcode" loading="lazy"></div>
-    <figcaption><b>Figure 1 (interactive).</b> Six test images, two models. With the barcode added, the confounded model's heat sits on the barcode (top-left corner) and its occlusion map peaks exactly there; the clean control's heat stays on the tissue.</figcaption>
+    <figcaption><b>Figure 1 (interactive).</b> Six test images, two models. With the barcode added, the confounded model's heat sits on the barcode (top-left corner) and its occlusion map peaks exactly there; the clean control's heat stays on the tissue. This viewer comes from a re-run of the same training, so its totals differ from the report by a few images (36.7% against 37.0% tumour recall without the barcode, and 96.0% against 96.7% of normal images flipped); training is not exactly repeatable.</figcaption>
   </figure>
     <div id="lb-m10"></div>
   <div class="interp"><b>Interpretation:</b> the confounded model learned the barcode: with the barcode moved to normal images it scored 20.2%, far below the 50% you get by chance. The clean control reacted much less, but not at all: 23.0% of normal images flipped, so the barcode is a little easy to notice even for a model that never saw it. The barcode is made up and the result is from one seed, so it shows how the shortcut works, not how often it happens.</div>
