@@ -15,6 +15,7 @@ It is written up like a medical report: a summary of findings, one section per m
 | `assets/sound.js` | Sound effects, on by default: paper and tick sounds made live with the Web Audio API (no audio files), played for the folders, section links, toggles, sliders, typing and figure hovers. Browsers keep audio locked until the first click, key press or touch |
 | `assets/controls.js` | The four symbol controls (Sound, Motion, Effects, Quiet everything) and the shared state the other scripts read (`window.BIOT`) |
 | `assets/vendor/` | 3Dmol.js 2.4.2 and d3 7.9.0 with their licenses, served from here so the page makes no external requests and works offline |
+| `assets/leaderboards.js` | Leaderboards (ranked lists with bars and metric buttons) and the clickable Part I gene grid, built from plain DOM elements; the numbers are copied from the module results |
 | `assets/charts.js` | The interactive figures (plain SVG, plus 3Dmol.js for the 3D structures) |
 | `assets/data/` | Gene-level and group-level numbers behind the charts, exported by `scripts/build_data.py` |
 | `assets/structures/` | AlphaFold models of ITGAX (P20702) and APLNR (P35414) for the 3D viewer |

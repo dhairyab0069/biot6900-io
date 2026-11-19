@@ -153,6 +153,7 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
     </div>
     <figcaption><b>Figure 2c (interactive).</b> The score's spread in each group. Drag the red cut-off to see how one threshold flags very different shares of each group; click a group above to hide or show it.</figcaption>
   </figure>
+    <div id="lb-auc"></div>
   <div class="interp"><b>Interpretation:</b> the score works best in the group it was built in. Without APOE every group sits near 0.58, so the drop in the African-ancestry group comes from how the course data simulated APOE's effect, not from APOE biology. One cutoff for everyone would flag 28% of one group and 2% of another.</div>
 </section>
 
@@ -204,6 +205,7 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
     </tbody>
   </table></div>
   <p class="legend">Patient stratification in Cypher (the course's simulated case labels; e2/e4, 3 people, not shown).</p>
+    <div id="lb-genes"></div>
   <div class="interp"><b>Interpretation:</b> connecting the evidence surfaced what my separate tables could not: real drugs on my genes (mipomersen on APOB, apelin on APLNR), a link from HLA-DRB1 to Parkinson's through shared symptoms, and the lipid, immune and vascular groups my genes form. The risk-score percentile rises with each copy of APOE e4, from 41 in e3/e3 to 99 in e4/e4.</div>
 </section>
 
@@ -238,6 +240,10 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
     <img src="assets/fig/m8_epcam_tissue.png" alt="EPCAM expression on the Visium section, low and spread across the tissue" loading="lazy">
     <figcaption><b>Figure 6.</b> EPCAM on the tissue is low and spread out, with a few higher spots toward the upper right.</figcaption>
   </figure>
+    <div id="lb-int"></div>
+  <h3>Where my Part I genes sit in the cells</h3>
+  <div id="hg-m8"></div>
+  <div id="lb-epcam"></div>
   <div class="interp"><b>Interpretation:</b> in this sample EPCAM does not single out the tumour cells. The tumour cells come from one donor, and EPCAM is also detected in T cells, depending on the donor and the assay (one possible reason is ambient RNA, which I did not test). On the tissue it is low and spread out, so I cannot place it in the tumour core, the margin or an immune niche. Harmony mixed donors better than my CPU scVI run, but the cell-type scores are too close to zero to separate them.</div>
 </section>
 
@@ -253,6 +259,7 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
 
 <script src="assets/vendor/d3.min.js"></script>
 <script>document.write('<script src="assets/charts.js?t=' + Date.now() + '"><\/script>')</script>
+<script>document.write('<script src="assets/leaderboards.js?t=' + Date.now() + '"><\/script>')</script>
 <script>document.write('<script src="assets/page.js?t=' + Date.now() + '"><\/script>')</script>
 </body>
 </html>

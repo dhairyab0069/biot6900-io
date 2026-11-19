@@ -389,3 +389,30 @@ html[data-motion="off"],html[data-motion="off"] *,html[data-motion="off"] *::bef
   animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
 @media (prefers-reduced-motion:reduce){
   html,html *,html *::before,html *::after{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* leaderboards and the gene grid (assets/leaderboards.js): plain DOM, theme tokens only */
+.lbx{margin:14px 0;border:1px solid var(--rule2);padding:10px 12px}
+.lb-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+.lb-title{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+ol.lb{list-style:none;margin:6px 0 0;padding:0}
+li.lb-row{display:grid;grid-template-columns:26px minmax(96px,190px) 1fr 74px;gap:8px;align-items:center;padding:3px 4px;font-size:14px;border-bottom:1px solid var(--rule2)}
+li.lb-row:last-child{border-bottom:0}
+li.lb-row[role="button"]{cursor:pointer}
+li.lb-row.hl .lb-name{font-weight:600}
+li.lb-row.sel{background:var(--accent-soft)}
+li.lb-row:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.lb-rank{font-family:var(--mono);color:var(--muted);text-align:right}
+.lb-name small{margin-left:6px;color:var(--muted);font-size:11.5px}
+.lb-name .flag{margin-left:6px}
+.lb-bar{display:block;height:12px;background:var(--accent-soft)}
+.lb-bar i{display:block;height:100%;background:var(--c1);transition:width .35s ease}
+.lb-val{font-family:var(--mono);text-align:right}
+.lb-note{font-size:12.5px;color:var(--muted);margin-top:6px}
+.hg-wrap{overflow-x:auto}
+table.hg{border-collapse:separate;border-spacing:2px;width:100%;font-size:12.5px}
+table.hg th{font-weight:600;color:var(--muted);text-align:center;padding:2px 3px;font-size:11.5px}
+table.hg tbody th{text-align:left}
+table.hg th button{font:600 13px var(--sans);background:transparent;border:0;color:var(--ink);cursor:pointer;padding:3px 4px;text-decoration:underline dotted}
+table.hg tr.sel th button{text-decoration:none;background:var(--accent-soft)}
+table.hg td{text-align:center;padding:5px 3px;font-family:var(--mono)}
+@media (max-width:560px){li.lb-row{grid-template-columns:22px minmax(80px,1fr) 64px}li.lb-row .lb-bar{grid-column:2 / 4;grid-row:2}}
