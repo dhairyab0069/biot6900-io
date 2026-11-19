@@ -58,15 +58,15 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
 </header>
 
 <h1>Genomics and Precision Medicine</h1>
-<p class="h1sub">A student report on drug response, genetic risk and connected evidence for Alzheimer's disease</p>
+<p class="h1sub">A student report on drug response, genetic risk and connected evidence for Alzheimer's disease, and a single-cell and spatial view of breast cancer</p>
 
 <dl class="meta">
   <div><dt>Prepared by</dt><dd>Dhairya Bhatia</dd></div>
   <div><dt>Course</dt><dd>BIOT 6900</dd></div>
-  <div><dt>Condition studied</dt><dd>Alzheimer's disease; CYP2C19</dd></div>
-  <div><dt>Tools</dt><dd>CADD, PRS, Neo4j</dd></div>
-  <div><dt>Data</dt><dd>ClinVar, 1000 Genomes, Open Targets</dd></div>
-  <div><dt>Modules covered</dt><dd>5–7 (8 in progress)</dd></div>
+  <div><dt>Condition studied</dt><dd>Alzheimer's disease; CYP2C19; breast cancer</dd></div>
+  <div><dt>Tools</dt><dd>CADD, PRS, Neo4j, scVI, squidpy</dd></div>
+  <div><dt>Data</dt><dd>ClinVar, 1000 Genomes, Open Targets, CELLxGENE Census, 10x Visium</dd></div>
+  <div><dt>Modules covered</dt><dd>5–8</dd></div>
 </dl>
 
 <section id="summary">
@@ -78,6 +78,7 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
       <li>The bands put <b>*2 and *4 in the "strong, benign" band</b>, so they can't be trusted for this gene, and <b>no uncertain variant was reclassified</b> (33 → 33). <a class="fig-link" href="#s1">Fig 1</a></li>
       <li>A published Alzheimer's risk score works best in Europeans (AUC 0.672) and is <b>at chance in the African-ancestry group</b> (0.493) in the course's simulated data; without its two APOE SNPs every group sits near 0.58. <a class="fig-link" href="#s2">Fig 2</a></li>
       <li>A Neo4j knowledge graph of my genes (explore it in Fig 3) ranks <b>PECAM1, APOC1, ITGAX, HLA-DRB1 and APOE</b> on top, and finds real drugs on APOB and APLNR and a route from HLA-DRB1 to Parkinson's. <a class="fig-link" href="#s3">Fig 3</a></li>
+          <li>In breast cancer single-cell data, <b>EPCAM was not a clean tumour marker</b>: all 152 tumour cells came from one donor, and EPCAM was also detected in 26.7% of T cells (about 5% to 71.5% by donor). On the Visium section it was low and spread out. <a class="fig-link" href="#s4">Sec 4</a></li>
     </ol>
   </div>
 </section>
@@ -206,9 +207,43 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
   <div class="interp"><b>Interpretation:</b> connecting the evidence surfaced what my separate tables could not: real drugs on my genes (mipomersen on APOB, apelin on APLNR), a link from HLA-DRB1 to Parkinson's through shared symptoms, and the lipid, immune and vascular groups my genes form. The risk-score percentile rises with each copy of APOE e4, from 41 in e3/e3 to 99 in e4/e4.</div>
 </section>
 
+<!-- 4 -->
+<section id="s4">
+  <h2>4 · Single-cell and spatial view: breast cancer <span class="src">Module 8 · <a href="assets/reports/module8.pdf">report PDF</a> · <a href="https://github.com/dhairyab0069/biot6900/tree/main/module8">folder ↗</a></span></h2>
+  <div class="callout w"><b>Note:</b> this module used the assignment's breast cancer data, so it does not follow Alzheimer's. Some results may have small issues: the cluster's GPU nodes failed, so scVI ran on a CPU for 60 epochs instead of a GPU for 200, and jobs failed several times before the final run.</div>
+  <p class="q">Which cell types express my target gene, EPCAM, and where does it sit in the tumour?</p>
+  <h3>Method</h3>
+  <p>I took breast cancer cells from the CZ CELLxGENE Census (10 whole donors, 2,000 cells each), removed the donor batch effect with scVI and Harmony, and scored both with silhouette values. Then I clustered a 10x Visium breast cancer section into domains, ran Moran's I and neighbourhood enrichment, and plotted EPCAM on the tissue.</p>
+  <h3>Results</h3>
+  <div class="tw"><table class="lab">
+    <thead><tr><th>Measure</th><th class="num">Value</th><th>Note</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Cells after quality control</td><td class="v num">18,388</td><td class="ref">of 20,000 sampled from 10 donors</td><td></td></tr>
+      <tr><td>Epithelial or tumour cells</td><td class="v num">152</td><td class="ref">all from one donor (QianBRCA_BC_5)</td><td><span class="flag f-h">!</span></td></tr>
+      <tr><td>Donor silhouette: none / Harmony / scVI</td><td class="v num">0.091 / −0.082 / −0.029</td><td class="ref">lower means donors mix better</td><td></td></tr>
+      <tr><td>Cell-type silhouette: none / Harmony / scVI</td><td class="v num">−0.010 / 0.026 / 0.012</td><td class="ref">all near zero, so the methods are hard to separate on biology</td><td><span class="flag f-l">L</span></td></tr>
+      <tr><td>EPCAM detected in T cells / tumour cells</td><td class="v num">26.7% / 21.7%</td><td class="ref">in T cells from about 5% to 71.5% by donor</td><td><span class="flag f-h">!</span></td></tr>
+      <tr><td>Visium domains</td><td class="v num">9</td><td class="ref">top Moran's I: MGP 0.869, MALAT1 0.763, CRISP3 0.726</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig">
+    <img src="assets/fig/m8_umap.png" alt="Unintegrated UMAP of 18,388 breast cancer cells coloured by donor and by broad cell type" loading="lazy">
+    <figcaption><b>Figure 4.</b> Before integration the cells form islands by donor (left), and the same cell types sit in several islands (right).</figcaption>
+  </figure>
+  <figure class="fig">
+    <img src="assets/fig/m8_domains.png" alt="Nine spatial domains drawn on the breast cancer Visium section" loading="lazy">
+    <figcaption><b>Figure 5.</b> The Visium section split into 9 domains, mostly connected patches. I did not name the domains with marker genes.</figcaption>
+  </figure>
+  <figure class="fig">
+    <img src="assets/fig/m8_epcam_tissue.png" alt="EPCAM expression on the Visium section, low and spread across the tissue" loading="lazy">
+    <figcaption><b>Figure 6.</b> EPCAM on the tissue is low and spread out, with a few higher spots toward the upper right.</figcaption>
+  </figure>
+  <div class="interp"><b>Interpretation:</b> in this sample EPCAM does not single out the tumour cells. The tumour cells come from one donor, and EPCAM is also detected in T cells, depending on the donor and the assay (one possible reason is ambient RNA, which I did not test). On the tissue it is low and spread out, so I cannot place it in the tumour core, the margin or an immune niche. Harmony mixed donors better than my CPU scVI run, but the cell-type scores are too close to zero to separate them.</div>
+</section>
+
 <div class="sign">
   <div><div class="line sig-line"><span class="sig" role="img" aria-label="Signature: D. Bhatia"></span></div><small>Prepared by Dhairya Bhatia, BIOT 6900 student</small></div>
-  <div><div class="line" style="font-family:var(--mono);font-size:15px">29 October 2026</div><small>Date</small></div>
+  <div><div class="line" style="font-family:var(--mono);font-size:15px">19 November 2026</div><small>Date</small></div>
 </div>
 
 <div class="endnote">Educational coursework, not medical advice. All data are public or provided by the course. — End of report —</div>

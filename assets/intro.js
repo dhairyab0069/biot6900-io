@@ -12,9 +12,9 @@ const BOOKS = [
    toc:[["#summary","","Summary of findings"],["#s1","1","Multi-omics evidence"],
         ["#s2","2","Druggability assessment"],["#s3","3","Structural assessment"],["#s4","4","Impression: target shortlist"]]},
   {id:"d2", page:"deliverable2.html", tab:"Deliverable 2", title:"Genomics and Precision Medicine",
-   sub:"Modules 5–7 · 8 in progress", stamp:"In progress", done:true,
+   sub:"Modules 5–8", stamp:"In progress", done:true,
    card:`<span>Computational Biology Coursework Report</span><hr><b>Genomics and Precision Medicine</b><span>Drug response, genetic risk and connected evidence</span><hr><span>Dhairya Bhatia · BIOT 6900<br>Northeastern University</span>`,
-   toc:[["#summary","","Summary of findings"],["#s1","1","Pharmacogenomics: CYP2C19"],["#s2","2","Polygenic risk across ancestries"],["#s3","3","Knowledge graph"]]},
+   toc:[["#summary","","Summary of findings"],["#s1","1","Pharmacogenomics: CYP2C19"],["#s2","2","Polygenic risk across ancestries"],["#s3","3","Knowledge graph"],["#s4","4","Single-cell and spatial: breast cancer"]]},
   {id:"d3", tab:"Deliverable 3", title:"Deliverable 3", sub:"Not started yet", stamp:"Placeholder", done:false,
    card:`<span>BIOT 6900</span><hr><b>Deliverable 3</b><span>Placeholder</span>`},
 ];

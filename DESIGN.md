@@ -83,6 +83,7 @@ Everything is served from this repo. Removed: Google Fonts (Literata) and the CD
 | 2026-11-04 | Motion off lays the graph out in one step | a force layout is a loop; the result is the same graph |
 | 2026-11-04 | Kept the report's `document.write` cache-busting for its own scripts | an existing choice so updated figures never come from a stale cache; vendored libraries load plainly |
 | 2026-11-04 | No ambient particle field | it would fight the e-ink report feel; Effects are small and local instead |
+| 2026-11-19 | Deliverable 2 gets section 4 (Module 8, breast cancer): a results table, three static figures and the report PDF; the folder desk reads "Modules 5–8" | Module 8 follows the assignment's breast cancer data, not Alzheimer's, so the callout says so; no interactive chart yet because the figures are single pictures |
 
 ## How to extend
 - A new deliverable: add a page like `deliverable2.html` (with `<body data-book="dN">`, the toolbar markup including the symbol group) and an entry in `BOOKS` in `assets/intro.js`.
