@@ -97,6 +97,7 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
     </tbody>
   </table></div>
     <div id="lb-m9"></div>
+  <div id="ex-leak" class="lbx"></div>
   <div class="interp"><b>Interpretation:</b> about 48% of the model's skill above chance was leakage. My first leakage list missed renal replacement, so the score stayed too high until I found it. My own HIV signals (low CD4, PCP, ART nonadherence) barely mattered to the model. The cohort is synthetic, with about 100 deaths and one seed, so the numbers are noisy (up to about 0.1 between folds).</div>
 </section>
 
@@ -117,8 +118,8 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
     </tbody>
   </table></div>
   <figure class="fig">
-    <img src="assets/fig/m10_heatmaps.png" alt="Grad-CAM and occlusion heatmaps of the confounded model on tumour images with the barcode" loading="lazy">
-    <figcaption><b>Figure 1.</b> In the confounded model the heat sits on the barcode (top-left corner), and the occlusion map peaks exactly there.</figcaption>
+    <div id="ex-tiles"><img src="assets/fig/m10_heatmaps.png" alt="Grad-CAM and occlusion heatmaps of the confounded model on tumour images with the barcode" loading="lazy"></div>
+    <figcaption><b>Figure 1 (interactive).</b> Six test images, two models. With the barcode added, the confounded model's heat sits on the barcode (top-left corner) and its occlusion map peaks exactly there; the clean control's heat stays on the tissue.</figcaption>
   </figure>
     <div id="lb-m10"></div>
   <div class="interp"><b>Interpretation:</b> the confounded model learned the barcode: with the barcode moved to normal images it scored 20.2%, far below the 50% you get by chance. The clean control reacted much less, but not at all: 23.0% of normal images flipped, so the barcode is a little easy to notice even for a model that never saw it. The barcode is made up and the result is from one seed, so it shows how the shortcut works, not how often it happens.</div>
@@ -137,6 +138,7 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
 <script src="assets/vendor/d3.min.js"></script>
 <script>document.write('<script src="assets/charts.js?t=' + Date.now() + '"><\/script>')</script>
 <script>document.write('<script src="assets/leaderboards.js?t=' + Date.now() + '"><\/script>')</script>
+<script>document.write('<script src="assets/explorers.js?t=' + Date.now() + '"><\/script>')</script>
 <script>document.write('<script src="assets/page.js?t=' + Date.now() + '"><\/script>')</script>
 </body>
 </html>

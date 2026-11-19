@@ -229,17 +229,16 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
     </tbody>
   </table></div>
   <figure class="fig">
-    <img src="assets/fig/m8_umap.png" alt="Unintegrated UMAP of 18,388 breast cancer cells coloured by donor and by broad cell type" loading="lazy">
-    <figcaption><b>Figure 4.</b> Before integration the cells form islands by donor (left), and the same cell types sit in several islands (right).</figcaption>
+    <div id="ex-umap"><img src="assets/fig/m8_umap.png" alt="Unintegrated UMAP of 18,388 breast cancer cells coloured by donor and by broad cell type" loading="lazy"></div>
+    <figcaption><b>Figure 4 (interactive).</b> UMAP of the sampled cells. Switch between the unintegrated and scVI maps and colour by cell type, donor or a gene. Before integration the cells form islands by donor, and the same cell types sit in several islands. Hover a cell for its type and donor.</figcaption>
   </figure>
   <figure class="fig">
-    <img src="assets/fig/m8_domains.png" alt="Nine spatial domains drawn on the breast cancer Visium section" loading="lazy">
-    <figcaption><b>Figure 5.</b> The Visium section split into 9 domains, mostly connected patches. I did not name the domains with marker genes.</figcaption>
+    <div id="ex-visium"><img src="assets/fig/m8_domains.png" alt="Nine spatial domains drawn on the breast cancer Visium section" loading="lazy"><img src="assets/fig/m8_epcam_tissue.png" alt="EPCAM expression on the Visium section, low and spread across the tissue" loading="lazy"></div>
+    <figcaption><b>Figure 5 (interactive).</b> The Visium section. Colour the spots by domain or by a gene (EPCAM is low and spread out). The 9 domains are mostly connected patches, and I did not name them with marker genes. Hover a spot for its domain and value.</figcaption>
   </figure>
-  <figure class="fig">
-    <img src="assets/fig/m8_epcam_tissue.png" alt="EPCAM expression on the Visium section, low and spread across the tissue" loading="lazy">
-    <figcaption><b>Figure 6.</b> EPCAM on the tissue is low and spread out, with a few higher spots toward the upper right.</figcaption>
-  </figure>
+  <div id="ex-nhood" class="lbx"></div>
+  <div id="ex-moran"></div>
+  
     <div id="lb-int"></div>
   <h3>Where my Part I genes sit in the cells</h3>
   <div id="hg-m8"></div>
@@ -260,6 +259,7 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
 <script src="assets/vendor/d3.min.js"></script>
 <script>document.write('<script src="assets/charts.js?t=' + Date.now() + '"><\/script>')</script>
 <script>document.write('<script src="assets/leaderboards.js?t=' + Date.now() + '"><\/script>')</script>
+<script>document.write('<script src="assets/explorers.js?t=' + Date.now() + '"><\/script>')</script>
 <script>document.write('<script src="assets/page.js?t=' + Date.now() + '"><\/script>')</script>
 </body>
 </html>

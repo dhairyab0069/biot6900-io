@@ -47,7 +47,7 @@ function leaderboard(root, o){
       li.appendChild(h("span", {class:"lb-rank", text:String(rank)}));
       const name = h("span", {class:"lb-name"});
       name.appendChild(document.createTextNode(r.label));
-      if (r.tag) name.appendChild(h("span", {class:"flag f-ok", text:r.tag}));
+      if (r.tag) name.appendChild(h("span", {class:"flag " + (r.tagClass || "f-ok"), text:r.tag}));
       if (r.n != null) name.appendChild(h("small", {text:"n = " + r.n.toLocaleString()}));
       li.appendChild(name);
       const bar = h("span", {class:"lb-bar", "aria-hidden":"true"}); const fill = h("i"); fill.style.width = Math.max(4, good * 100).toFixed(1) + "%"; bar.appendChild(fill);
@@ -64,6 +64,8 @@ function leaderboard(root, o){
   draw();
   return {draw, select(label){ sel = label; draw(); }};
 }
+
+window.BIOTLB = {leaderboard, h};
 
 const pct = d => v => v.toFixed(d) + "%";
 const num = d => v => v.toFixed(d);
