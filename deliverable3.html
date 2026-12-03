@@ -66,7 +66,7 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
   <div><dt>Condition studied</dt><dd>HIV (synthetic cohort); colorectal cancer tissue</dd></div>
   <div><dt>Tools</dt><dd>scikit-learn, MONAI, DenseNet121, Grad-CAM</dd></div>
   <div><dt>Data</dt><dd>Synthetic HIV cohort, PathMNIST</dd></div>
-  <div><dt>Modules covered</dt><dd>9–10 (in progress)</dd></div>
+  <div><dt>Modules covered</dt><dd>9–11 (in progress)</dd></div>
 </dl>
 
 <div class="callout w"><b>In progress:</b> Deliverable 3 will bring these two modules together into one clinical AI case study. This page holds the module results so far.</div>
@@ -77,6 +77,7 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
     <ol>
       <li>A model that predicts death in a synthetic HIV cohort scored <b>AUROC 0.910</b>, but <b>0.712</b> once every feature that gives away the outcome was removed. About 48% of its skill above chance was leakage. <a class="fig-link" href="#s1">Sec 1</a></li>
       <li>A barcode added to tumour images only was <b>learned as a shortcut</b>: the model's tumour recall fell from 100.0% to 37.0% without it, and a clean control reacted much less (23.0% of normal images flipped, against 96.7%). <a class="fig-link" href="#s2">Sec 2</a></li>
+      <li>On breast cancer data (genes, slide images and clinical details), putting all the data into one model scored <b>AUC 0.85</b>, against 0.56 to 0.67 for each data type alone. Averaging separate models scored only 0.69. These numbers are from practice data for now. <a class="fig-link" href="#s3">Sec 3</a></li>
     </ol>
   </div>
 </section>
@@ -123,6 +124,18 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
   </figure>
     <div id="lb-m10"></div>
   <div class="interp"><b>Interpretation:</b> the confounded model learned the barcode: with the barcode moved to normal images it scored 20.2%, far below the 50% you get by chance. The clean control reacted much less, but not at all: 23.0% of normal images flipped, so the barcode is a little easy to notice even for a model that never saw it. The barcode is made up and the result is from one seed, so it shows how the shortcut works, not how often it happens.</div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2>3 · Combining data types <span class="src">Module 11 · <a href="assets/reports/module11.pdf">report PDF</a> · <a href="https://github.com/dhairyab0069/biot6900/tree/main/module11">folder ↗</a></span></h2>
+  <p class="q">Does using genes, slide images and clinical details together predict 5-year survival better than any one alone?</p>
+  <div class="callout w"><b>Practice data:</b> the numbers in this section come from a synthetic stand-in cohort, because the course data file was not available. They will be replaced with the real TCGA-BRCA results.</div>
+  <h3>Method</h3>
+  <p>I kept the 616 patients who had all three kinds of data (334 were left out because they had no slide image) and split them into 431 for training and 185 for testing. The big gene and image tables were scaled and shrunk using the training patients only. Then I compared six approaches: each data type alone, and three ways to combine them (late, early and joint fusion).</p>
+  <h3>Results</h3>
+  <div id="ex-fusion" class="lbx"></div>
+  <div class="interp"><b>Interpretation:</b> combining the data helped, and where it was combined mattered. Early fusion let the model see everything at once and scored best, while late fusion only averaged separate answers and barely beat the best single data type. The model was weakest on the LumA subtype. If a slide is missing, early fusion with filled-in values is still better, but the filled-in values are guesses. This is one dataset and one split of patients, so the scores would move a little with another split.</div>
 </section>
 
 <div class="sign">

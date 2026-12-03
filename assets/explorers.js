@@ -1,4 +1,4 @@
-/* Interactive explorers for Modules 8, 9 and 10 (Deliverables 2 and 3).
+/* Interactive explorers for Modules 8, 9, 10 and 11 (Deliverables 2 and 3).
    SVG and plain DOM, no libraries. Data: assets/data/m8_explore.json and assets/data/m10_tiles.json,
    exported from the executed notebooks. If a data file cannot load, the static picture stays in place. */
 (() => {
@@ -285,6 +285,36 @@ function leakageExplorer(root){
   show(0); root.appendChild(neg);
 }
 
+/* ================= Module 11: fusion explorer ================= */
+function fusionExplorer(root){
+  const LB = window.BIOTLB; if (!root || !LB) return;
+  root.innerHTML = "";
+  const ALL = [["Genes alone", 0.674, "one kind of data"], ["Slide images alone", 0.590, "one kind of data"], ["Clinical alone", 0.559, "one kind of data"],
+               ["Late fusion", 0.688, "average of three models"], ["Joint fusion", 0.798, "one model, three parts"], ["Early fusion", 0.851, "all data in one model"]];
+  const MISS = [["Late fusion, slide left out", 0.665, "average of the other two"], ["Early fusion, slide filled in", 0.744, "typical values filled in"]];
+  const SUB = [["Basal", 0.883, "43 test patients"], ["Her2", 0.853, "25 test patients, small"], ["LumA", 0.826, "78 test patients, weakest"], ["LumB", 0.921, "39 test patients"]];
+  let mode = 0;
+  const bar = h("div", {class:"ex-bar"});
+  bar.appendChild(seg(["All three data types", "Slide image missing", "By subtype (early fusion)"], 0, i => { mode = i; draw(); }, "What to show"));
+  root.appendChild(bar);
+  const box = h("div"); root.appendChild(box);
+  const note = h("div", {class:"lb-note"}); root.appendChild(note);
+  function draw(){
+    const rows = [ALL, MISS, SUB][mode];
+    box.innerHTML = "";
+    LB.leaderboard(box, {
+      title: ["Test score (AUC) for the six approaches", "Test score (AUC) for a patient with no slide image", "Test score (AUC) by breast cancer subtype"][mode],
+      descriptive:true,
+      metrics:[{key:"v", label:"AUC", fmt:v => v.toFixed(3), better:"high", lo:0.5, hi:1}],
+      rows: rows.map(r => ({label:r[0], tag:r[2], v:{v:r[1]}}))
+    });
+    note.textContent = ["0.5 is the same as guessing. Early fusion lets one model see all the data at once, so it did best.",
+      "With the slide it was 0.688 (late) and 0.851 (early). Filling in the missing image still left early fusion ahead.",
+      "LumA is the weakest. Her2 has only 25 test patients, so its score could change a lot with other patients."][mode];
+  }
+  draw();
+}
+
 /* ================= wiring ================= */
 function swap(sel, fn){ const r = $(sel); if (r) { try { fn(r); } catch (e) { /* the static picture stays */ } } }
 json("m8_explore.json").then(D => {
@@ -303,4 +333,5 @@ json("m8_explore.json").then(D => {
 }).catch(() => {});
 json("m10_tiles.json").then(D => swap("#ex-tiles", r => tileViewer(r, D))).catch(() => {});
 swap("#ex-leak", r => leakageExplorer(r));
+swap("#ex-fusion", r => fusionExplorer(r));
 })();

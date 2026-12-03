@@ -94,3 +94,4 @@ Everything is served from this repo. Removed: Google Fonts (Literata) and the CD
 - A new sound: add a function to `FX` in `assets/sound.js` and call `Sfx.play("name")`; keep gains small.
 - Tokens: change the top of `assets/report.css`; never hard-code a colour in a component.
 - Tests: `node tests/hygiene.js`; audit: `node ~/.claude/skills/dynamic-web-design/scripts/check_site.js .`.
+- Deliverable 3, section 3 (Module 11): an explorer with three views (six approaches, slide image missing, by subtype) built from the same leaderboard component as sections 1 and 2. The numbers are from the synthetic stand-in cohort and the page says so in a callout; replace them when the real run is done.

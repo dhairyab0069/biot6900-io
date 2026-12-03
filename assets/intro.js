@@ -16,7 +16,7 @@ const BOOKS = [
    card:`<span>Computational Biology Coursework Report</span><hr><b>Genomics and Precision Medicine</b><span>Drug response, genetic risk and connected evidence</span><hr><span>Dhairya Bhatia · BIOT 6900<br>Northeastern University</span>`,
    toc:[["#summary","","Summary of findings"],["#s1","1","Pharmacogenomics: CYP2C19"],["#s2","2","Polygenic risk across ancestries"],["#s3","3","Knowledge graph"],["#s4","4","Single-cell and spatial: breast cancer"]]},
   {id:"d3", page:"deliverable3.html", tab:"Deliverable 3", title:"Clinical AI Application",
-   sub:"Modules 9–10 · in progress", stamp:"In progress", done:true,
+   sub:"Modules 9–11 · in progress", stamp:"In progress", done:true,
    card:`<span>Computational Biology Coursework Report</span><hr><b>Clinical AI Application</b><span>Can a clinical model be trusted?</span><hr><span>Dhairya Bhatia · BIOT 6900<br>Northeastern University</span>`,
    toc:[["#summary","","Summary of findings"],["#s1","1","Clinical NLP and leakage"],["#s2","2","Pathology shortcut test"]]},
 ];
