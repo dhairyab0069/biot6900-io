@@ -8,7 +8,7 @@ It is written up like a medical report: a summary of findings, one section per m
 |---|---|
 | `index.html` | Deliverable 1: Alzheimer's target discovery (Modules 1–4, 6 and Portfolio 1) |
 | `deliverable3.html` | Deliverable 3: clinical AI application (Modules 9 to 11: leakage in a synthetic HIV cohort, a shortcut in colon tissue images, combining genes, slide images and clinical data; in progress) |
-| `deliverable2.html` | Deliverable 2: genomics and precision medicine (Modules 5 to 8 and Portfolio 2: drug response, genetic risk, knowledge graph, breast cancer single-cell and spatial view) |
+| `deliverable2.html` | Deliverable 2: genomics and precision medicine (Modules 5 to 8 and Portfolio 2: drug response, genetic risk, knowledge graph, breast cancer single-cell and spatial view; done) |
 | `assets/report.css`, `assets/intro.js`, `assets/page.js` | Shared by every page: the e-ink styling, the folder opening (one folder per deliverable, set in `intro.js`) |
 | `assets/fig/` | Figures copied from the module folders in the main repository |
 | `assets/reports/` | Report PDFs copied from the main repository |
