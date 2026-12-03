@@ -27,7 +27,7 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
 <script>document.write('<script src="assets/sound.js?t=' + Date.now() + '"><\/script>')</script>
 <div class="progress" id="progress"></div>
 <div class="toolbar"><div class="in">
-  <a href="#summary">Summary</a><a href="#s1">1 Pharmacogenomics</a><a href="#s2">2 Risk scores</a><a href="#s3">3 Knowledge graph</a>
+  <a href="#summary">Summary</a><a href="#s1">1 Pharmacogenomics</a><a href="#s2">2 Risk scores</a><a href="#s3">3 Knowledge graph</a><a href="#s4">4 Single cell</a><a href="#s5">5 Portfolio 2</a>
   <span class="sp"></span>
   <button id="contents-btn" aria-label="Back to the notebook contents">❮ Contents</button>
   <div class="sym-group" role="group" aria-label="Sound, motion, effects and quiet">
@@ -66,7 +66,7 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
   <div><dt>Condition studied</dt><dd>Alzheimer's disease; CYP2C19; breast cancer</dd></div>
   <div><dt>Tools</dt><dd>CADD, PRS, Neo4j, scVI, squidpy</dd></div>
   <div><dt>Data</dt><dd>ClinVar, 1000 Genomes, Open Targets, CELLxGENE Census, 10x Visium</dd></div>
-  <div><dt>Modules covered</dt><dd>5–8</dd></div>
+  <div><dt>Modules covered</dt><dd>5–8 and Portfolio 2</dd></div>
 </dl>
 
 <section id="summary">
@@ -79,6 +79,7 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
       <li>A published Alzheimer's risk score works best in Europeans (AUC 0.672) and is <b>at chance in the African-ancestry group</b> (0.493) in the course's simulated data; without its two APOE SNPs every group sits near 0.58. <a class="fig-link" href="#s2">Fig 2</a></li>
       <li>A Neo4j knowledge graph of my genes (explore it in Fig 3) ranks <b>PECAM1, APOC1, ITGAX, HLA-DRB1 and APOE</b> on top, and finds real drugs on APOB and APLNR and a route from HLA-DRB1 to Parkinson's. <a class="fig-link" href="#s3">Fig 3</a></li>
           <li>In breast cancer single-cell data, <b>EPCAM was not a clean tumour marker</b>: all 152 tumour cells came from one donor, and EPCAM was also detected in 26.7% of T cells (about 5% to 71.5% by donor). On the Visium section it was low and spread out. <a class="fig-link" href="#s4">Sec 4</a></li>
+          <li>Putting the evidence together, <b>PECAM1 and APLNR point to endothelial cells</b>, and <b>ITGAX, HLA-DRB1 and APOE point to immune cells</b>. APLNR is still the best small-molecule route, but it ranks only 11th of 15 in the graph. The risk score should not be used in the African-ancestry group. <a class="fig-link" href="#s5">Sec 5</a></li>
     </ol>
   </div>
 </section>
@@ -244,6 +245,35 @@ r.setAttribute("data-theme-mode","auto");r.setAttribute("data-theme",t);r.style.
   <div id="hg-m8"></div>
   <div id="lb-epcam"></div>
   <div class="interp"><b>Interpretation:</b> in this sample EPCAM does not single out the tumour cells. The tumour cells come from one donor, and EPCAM is also detected in T cells, depending on the donor and the assay (one possible reason is ambient RNA, which I did not test). On the tissue it is low and spread out, so I cannot place it in the tumour core, the margin or an immune niche. Harmony mixed donors better than my CPU scVI run, but the cell-type scores are too close to zero to separate them.</div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2>5 · Impression: putting the evidence together <span class="src">Portfolio 2 · <a href="assets/reports/portfolio2.pdf">report PDF</a> · <a href="https://github.com/dhairyab0069/biot6900/tree/main/portfolio2">folder ↗</a></span></h2>
+  <p class="q">Who is at risk, who responds to which drug, and which cells matter?</p>
+  <p>I followed my five Part I targets through the four labs. Where I have a number, it comes from the lab named in the section above.</p>
+  <div class="tw"><table class="lab">
+    <thead><tr><th>Target</th><th>Structure and druggability</th><th class="num">Graph rank (of 15)</th><th>Cells that express it</th></tr></thead>
+    <tbody>
+      <tr><td><b>PECAM1</b></td><td>cell-surface protein, suits antibodies</td><td class="v num">1</td><td>endothelial cells</td></tr>
+      <tr><td><b>ITGAX</b></td><td>no confident pocket</td><td class="v num">3</td><td>monocytes, macrophages, dendritic cells</td></tr>
+      <tr><td><b>HLA-DRB1</b></td><td>suits antibodies; three drug candidates</td><td class="v num">4</td><td>dendritic cells, monocytes, B cells, macrophages</td></tr>
+      <tr><td><b>APOE</b></td><td>strongest genetic signal, looks like no drugged protein</td><td class="v num">5</td><td>macrophages</td></tr>
+      <tr><td><b>APLNR</b></td><td>GPCR with a confident drug pocket (pLDDT 95.1)</td><td class="v num">11</td><td>endothelial cells</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig">
+    <img src="assets/fig/p2_cells.png" alt="My five Part I genes by cell type in the breast cancer sample" loading="lazy">
+    <figcaption><b>Figure 4.</b> My five Part I genes by cell type in the breast cancer sample (percent of cells where the gene was detected, and mean expression). PECAM1 and APLNR are highest in endothelial cells; ITGAX, HLA-DRB1 and APOE are highest in immune cells.</figcaption>
+  </figure>
+  <h3>What I would tell a precision-medicine team</h3>
+  <ol>
+    <li><b>Who to test:</b> people who carry APOE e4. The risk-score percentile rose from 41 to 99 with the e4 copies (simulated case labels). Do not use this score in African-ancestry groups, where it fell to chance.</li>
+    <li><b>What the risk means:</b> a ranking, not a diagnosis. The score is weak (AUC 0.672 at best) and does not carry across ancestries.</li>
+    <li><b>Which cells:</b> endothelial cells (PECAM1, APLNR) and immune cells (ITGAX, HLA-DRB1, APOE). In the brain these would be endothelial cells and microglia, but I have not tested that.</li>
+    <li><b>Which drug route first:</b> APLNR for a small molecule, and antibodies for PECAM1 and HLA-DRB1.</li>
+  </ol>
+  <div class="interp"><b>Interpretation:</b> the cell types come from breast cancer tissue, not brain, and the tumour cells come from one donor. The risk score uses simulated case labels. Graph edges are evidence from public sources, and well-studied genes get more links. CYP2C19 was an assigned gene and not one of my targets. The cohorts are different people in each lab, so the evidence is joined by gene, not by patient.</div>
 </section>
 
 <div class="sign">

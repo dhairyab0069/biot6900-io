@@ -95,3 +95,4 @@ Everything is served from this repo. Removed: Google Fonts (Literata) and the CD
 - Tokens: change the top of `assets/report.css`; never hard-code a colour in a component.
 - Tests: `node tests/hygiene.js`; audit: `node ~/.claude/skills/dynamic-web-design/scripts/check_site.js .`.
 - Deliverable 3, section 3 (Module 11): an explorer with three views (six approaches, slide image missing, by subtype) built from the same leaderboard component as sections 1 and 2. The numbers are from the synthetic stand-in cohort and the page says so in a callout; replace them when the real run is done.
+- Deliverable 2, section 5 (Portfolio 2): the closing impression, built like the Portfolio 1 section on Deliverable 1: an evidence table for the five Part I targets, the cell-type figure, four take-aways and a plain interpretation with limits. The report PDF is copied to assets/reports/portfolio2.pdf.

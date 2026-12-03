@@ -12,7 +12,7 @@ const BOOKS = [
    toc:[["#summary","","Summary of findings"],["#s1","1","Multi-omics evidence"],
         ["#s2","2","Druggability assessment"],["#s3","3","Structural assessment"],["#s4","4","Impression: target shortlist"]]},
   {id:"d2", page:"deliverable2.html", tab:"Deliverable 2", title:"Genomics and Precision Medicine",
-   sub:"Modules 5–8", stamp:"In progress", done:true,
+   sub:"Modules 5–8 · Portfolio 2", stamp:"In progress", done:true,
    card:`<span>Computational Biology Coursework Report</span><hr><b>Genomics and Precision Medicine</b><span>Drug response, genetic risk and connected evidence</span><hr><span>Dhairya Bhatia · BIOT 6900<br>Northeastern University</span>`,
    toc:[["#summary","","Summary of findings"],["#s1","1","Pharmacogenomics: CYP2C19"],["#s2","2","Polygenic risk across ancestries"],["#s3","3","Knowledge graph"],["#s4","4","Single-cell and spatial: breast cancer"]]},
   {id:"d3", page:"deliverable3.html", tab:"Deliverable 3", title:"Clinical AI Application",
